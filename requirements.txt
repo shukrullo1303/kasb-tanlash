@@ -1,0 +1,39 @@
+# Web Framework
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+
+# Database
+sqlalchemy==2.0.23
+psycopg2-binary
+alembic==1.12.1
+
+# Data Validation
+pydantic==2.5.0
+pydantic-settings==2.1.0
+
+# Security
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+cryptography==41.0.7
+PyJWT==2.11.0
+
+# Data Processing & ML
+pandas==2.1.3
+numpy==1.26.3
+scipy==1.11.4
+statsmodels==0.14.0
+pyreadstat==1.2.4
+openpyxl==3.1.2
+joblib==1.3.2
+scikit-learn==1.3.2
+
+# Mobile & Frontend
+flet==0.80.5
+
+# Utilities
+python-multipart==0.0.6
+aiofiles==23.2.1
+requests==2.31.0
+python-dotenv==1.0.0
+pytz==2023.3
+pydantic[email]

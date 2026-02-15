@@ -1,0 +1,422 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kasbiy Tanlov Platformasi</title>
+  <link rel="manifest" href="manifest.json">
+  <!-- <link rel="icon" href="favicon.ico"> -->
+  <script defer src="https://pyscript.net/latest/pyscript.js"></script>
+  <link rel="stylesheet" href="https://pyscript.net/latest/pyscript.css"/>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f97316;
+      --bg: #0f172a;
+      --card-bg: #0b1220;
+      --text-main: #e5e7eb;
+      --muted: #9ca3af;
+      --danger: #ef4444;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.6);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1d4ed8 0, #020617 55%);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      box-sizing: border-box;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 1080px;
+      background: linear-gradient(135deg, rgba(15,23,42,0.96), rgba(15,23,42,0.9));
+      border-radius: 24px;
+      padding: 1.75rem 1.75rem 1.5rem;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      box-sizing: border-box;
+    }
+
+    .shell-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    #title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    #title span.badge {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      color: var(--muted);
+    }
+
+    #role_badge {
+      font-size: 0.72rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(52, 211, 153, 0.6);
+      color: #6ee7b7;
+      background: rgba(6, 95, 70, 0.3);
+    }
+
+    .lang-select {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .lang-select select {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      color: var(--text-main);
+      padding: 0.25rem 0.9rem;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 800px) {
+      .grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, rgba(37,99,235,0.22), rgba(15,23,42,0.96));
+      border-radius: var(--radius-lg);
+      padding: 1.2rem 1.25rem 1.3rem;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      box-sizing: border-box;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.65rem;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .card-subtitle {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      margin-bottom: 0.6rem;
+      font-size: 0.85rem;
+    }
+
+    .field label {
+      color: var(--muted);
+    }
+
+    .input, textarea {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 0.45rem 0.7rem;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .input:focus, textarea:focus {
+      border-color: rgba(59,130,246,0.9);
+      box-shadow: 0 0 0 1px rgba(59,130,246,0.6);
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 0.45rem 1.1rem;
+      font-size: 0.88rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 500;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.6);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 0.35rem 0.8rem;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    .status {
+      font-size: 0.8rem;
+      margin-top: 0.3rem;
+      color: var(--muted);
+      min-height: 1em;
+    }
+
+    .status-error {
+      color: var(--danger);
+    }
+
+    .status-success {
+      color: #4ade80;
+    }
+
+    #app {
+      font-size: 0.9rem;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin: 0.3rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .list-item {
+      padding: 0.55rem 0.65rem;
+      border-radius: 12px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--muted);
+    }
+
+    #ai_reply {
+      margin-top: 0.45rem;
+      padding: 0.5rem 0.7rem;
+      border-radius: 12px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      white-space: pre-wrap;
+      font-size: 0.86rem;
+      color: var(--text-main);
+      min-height: 1.2em;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="shell-header">
+      <h2 id="title">
+        Kasbiy tanlov
+        <span class="badge">beta</span>
+        <span id="role_badge" style="display:none;"></span>
+      </h2>
+      <div class="lang-select">
+        <span>Til</span>
+        <select id="lang">
+          <option value="uz">O'zbek</option>
+          <option value="ru">Русский</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- Auth + testlar bo'limi -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Kirish va testlar</div>
+            <div class="card-subtitle">Profilingizga mos diagnostika va tavsiyalar</div>
+          </div>
+        </div>
+
+        <div id="auth">
+          <div class="field">
+            <label>Telefon yoki email</label>
+            <input id="login_username" class="input" type="text" placeholder="+998..." />
+          </div>
+          <div class="field">
+            <label>Parol</label>
+            <input id="login_password" class="input" type="password" placeholder="••••••••" />
+          </div>
+          <button id="btn_login" class="btn btn-primary">
+            Kirish
+          </button>
+          <div id="login_status" class="status"></div>
+        </div>
+
+        <div id="app" style="margin-top: 1rem;"></div>
+      </div>
+
+      <!-- AI konsultant bo'limi -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">AI konsultant</div>
+            <div class="card-subtitle">Motivatsion, neytral maslahatlar</div>
+          </div>
+          <span class="pill">Etik rejim</span>
+        </div>
+
+        <div class="field">
+          <label>Savolingiz yoki holatingizni qisqacha yozing</label>
+          <textarea id="ai_message" rows="4" placeholder="Masalan: 'Men IT va tibbiyot orasida ikkilanib qoldim...'"></textarea>
+        </div>
+        <button id="btn_ai_send" class="btn btn-primary">
+          Yuborish
+        </button>
+        <div id="ai_reply"></div>
+      </div>
+    </div>
+
+    <py-script src="app.py"></py-script>
+    <script>
+      (function(){
+        const API = "http://localhost:8000/api/v1";
+
+        function setText(id, text){
+          const el = document.getElementById(id);
+          if(el) el.innerText = text;
+        }
+
+        async function loginJS(e){
+          const user = document.getElementById('login_username').value;
+          const pass = document.getElementById('login_password').value;
+          const statusEl = document.getElementById('login_status');
+          statusEl.className = 'status';
+          try{
+            const body = `username=${encodeURIComponent(user)}&password=${encodeURIComponent(pass)}`;
+            const resp = await fetch(`${API}/auth/login`, {
+              method: 'POST',
+              headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+              body
+            });
+            if(resp.ok){
+              const data = await resp.json();
+              const token = data.access_token;
+              statusEl.className = 'status status-success';
+              // fetch /auth/me for role
+              const meResp = await fetch(`${API}/auth/me`, {headers: {Authorization: `Bearer ${token}`}});
+              const me = meResp.ok ? await meResp.json() : {};
+              const roleLabel = (function(r){
+                return {
+                  'Oquvchi': "O'quvchi",
+                  'MaktabPsixolog': "Maktab psixologi",
+                  'IlmiyRahbar': "Ilmiy rahbar",
+                  'SinfRaxbar': "Sinf rahbari",
+                  'OtaOna': "Ota-ona",
+                  'Admin': "Administrator",
+                }[r] || r;
+              })(me.role);
+              statusEl.innerText = `Muvaffaqiyatli kirdingiz! Rolingiz: ${roleLabel || ''}`;
+              const badge = document.getElementById('role_badge');
+              if(badge){ badge.innerText = roleLabel || ''; badge.style.display = 'inline-flex'; }
+            } else {
+              statusEl.className = 'status status-error';
+              statusEl.innerText = 'Login xato';
+            }
+          }catch(err){
+            statusEl.className = 'status status-error';
+            statusEl.innerText = `Xatolik: ${err}`;
+          }
+        }
+
+        async function sendAIJS(e){
+          const msg = document.getElementById('ai_message').value;
+          const replyEl = document.getElementById('ai_reply');
+          const lang = document.getElementById('lang').value;
+          replyEl.innerText = 'Yuborilmoqda...';
+          try{
+            const resp = await fetch(`${API}/ai/chat`, {
+              method: 'POST',
+              headers: {'Content-Type': 'application/json'},
+              body: JSON.stringify({message: msg, lang})
+            });
+            if(resp.ok){
+              const data = await resp.json();
+              replyEl.innerText = (data.reply || '') + '\n' + (data.advice || '');
+            } else {
+              replyEl.innerText = 'AI soʻrovi xato';
+            }
+          }catch(err){
+            replyEl.innerText = `Xatolik: ${err}`;
+          }
+        }
+
+        // wire listeners if elements exist and PyScript isn't managing them
+        document.addEventListener('DOMContentLoaded', ()=>{
+          const btnLogin = document.getElementById('btn_login');
+          const btnAi = document.getElementById('btn_ai_send');
+          const lang = document.getElementById('lang');
+          if(lang) lang.addEventListener('change', ()=>{
+            const titleMap = {uz: 'Kasbiy tanlov', ru: 'Профвыбор', en: 'Career choice'};
+            const t = titleMap[lang.value] || 'Kasbiy tanlov';
+            const titleEl = document.getElementById('title');
+            if(titleEl) titleEl.childNodes[0].nodeValue = t + ' ';
+          });
+
+          if(btnLogin) btnLogin.addEventListener('click', loginJS);
+          if(btnAi) btnAi.addEventListener('click', sendAIJS);
+        });
+      })();
+    </script>
+  </div>
+</body>
+</html>
